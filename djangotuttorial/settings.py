@@ -153,3 +153,6 @@ EMAIL_HOST_PASSWORD = 'Aswani123prem051'
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
 DEFAULT_FROM_EMAIL = 'Aswani Hospital <noreply@aswanihospital.com>'
+
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'patient_dashboard'

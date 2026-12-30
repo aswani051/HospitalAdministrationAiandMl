@@ -1,0 +1,424 @@
+text,label
+Haemoglobin,HEMOGLOBIN
+Hemoglobin,HEMOGLOBIN
+Hb,HEMOGLOBIN
+HGB,HEMOGLOBIN
+Haemoglobin level,HEMOGLOBIN
+Hemoglobin concentration,HEMOGLOBIN
+Haemoglohin,HEMOGLOBIN
+Hemoglohin,HEMOGLOBIN
+Total Leucocyte Count,TOTAL_WBC
+Total Leukocyte Count,TOTAL_WBC
+TLC,TOTAL_WBC
+Total WBC Count,TOTAL_WBC
+White Blood Cell Count,TOTAL_WBC
+WBC Count,TOTAL_WBC
+WBC,TOTAL_WBC
+Total Leucocytes,TOTAL_WBC
+Totai Leucocyte Count,TOTAL_WBC
+Platelet Count,PLATELET_COUNT
+Platelets,PLATELET_COUNT
+PLT,PLATELET_COUNT
+Plateiet Count,PLATELET_COUNT
+Platelet count test,PLATELET_COUNT
+Thrombocyte Count,PLATELET_COUNT
+RBC Count,RBC_COUNT
+Red Blood Cell Count,RBC_COUNT
+Total RBC Count,RBC_COUNT
+RBC,RBC_COUNT
+Erythrocyte Count,RBC_COUNT
+Neutrophils,NEUTROPHILS
+Neutrophil percentage,NEUTROPHILS
+Polymorphs,NEUTROPHILS
+Neutrophil,NEUTROPHILS
+Lymphocytes,LYMPHOCYTES
+Lymphocyte percentage,LYMPHOCYTES
+Lymphocyte,LYMPHOCYTES
+Eosinophils,EOSINOPHILS
+Eosinophil percentage,EOSINOPHILS
+Eosinophil,EOSINOPHILS
+Monocytes,MONOCYTES
+Monocyte percentage,MONOCYTES
+Monocyte,MONOCYTES
+Basophils,BASOPHILS
+Basophil percentage,BASOPHILS
+Basophil,BASOPHILS
+Absolute Neutrophils,ABS_NEUTROPHILS
+Absolute Neutrophil Count,ABS_NEUTROPHILS
+ANC,ABS_NEUTROPHILS
+Absolute Lymphocytes,ABS_LYMPHOCYTES
+Absolute Lymphocyte Count,ABS_LYMPHOCYTES
+ALC,ABS_LYMPHOCYTES
+Absolute Eosinophils,ABS_EOSINOPHILS
+Absolute Eosinophil Count,ABS_EOSINOPHILS
+AEC,ABS_EOSINOPHILS
+Absolute Monocytes,ABS_MONOCYTES
+Absolute Monocyte Count,ABS_MONOCYTES
+AMC,ABS_MONOCYTES
+Hct,HCT
+Hematocrit,HCT
+Haematocrit,HCT
+PCV,HCT
+Packed Cell Volume,HCT
+MCV,MCV
+Mean Corpuscular Volume,MCV
+Mean Cell Volume,MCV
+MCH,MCH
+Mean Corpuscular Hemoglobin,MCH
+Mean Cell Hemoglobin,MCH
+McH,MCH
+MCHC,MCHC
+Mean Corpuscular Hemoglobin Concentration,MCHC
+McHc,MCHC
+McHe,MCHC
+RDW-CV,RDW_CV
+RDW CV,RDW_CV
+ROW-CV,RDW_CV
+Red Cell Distribution Width CV,RDW_CV
+RDW-SD,RDW_SD
+RDW SD,RDW_SD
+ROW-SD,RDW_SD
+Red Cell Distribution Width SD,RDW_SD
+PCT,PCT
+Plateletcrit,PCT
+MPV,MPV
+Mean Platelet Volume,MPV
+PDW,PDW
+Platelet Distribution Width,PDW
+ESR,ESR
+Erythrocyte Sedimentation Rate,ESR
+Total Cholesterol,TOTAL_CHOLESTEROL
+Cholesterol Total,TOTAL_CHOLESTEROL
+Serum Cholesterol,TOTAL_CHOLESTEROL
+Cholestrol,TOTAL_CHOLESTEROL
+Total Cholestrol,TOTAL_CHOLESTEROL
+Cholesterol,TOTAL_CHOLESTEROL
+HDL Cholesterol,HDL_CHOLESTEROL
+HDL,HDL_CHOLESTEROL
+High Density Lipoprotein,HDL_CHOLESTEROL
+HDL-C,HDL_CHOLESTEROL
+HDL Cholestrol,HDL_CHOLESTEROL
+LDL Cholesterol,LDL_CHOLESTEROL
+LDL,LDL_CHOLESTEROL
+Low Density Lipoprotein,LDL_CHOLESTEROL
+LDL-C,LDL_CHOLESTEROL
+LDL Cholestrol,LDL_CHOLESTEROL
+VLDL Cholesterol,VLDL_CHOLESTEROL
+VLDL,VLDL_CHOLESTEROL
+Very Low Density Lipoprotein,VLDL_CHOLESTEROL
+Triglycerides,TRIGLYCERIDES
+Serum Triglycerides,TRIGLYCERIDES
+Triglyceride,TRIGLYCERIDES
+TGL,TRIGLYCERIDES
+TG,TRIGLYCERIDES
+Non HDL Cholesterol,NON_HDL_CHOLESTEROL
+Non-HDL Cholesterol,NON_HDL_CHOLESTEROL
+TC HDL Ratio,TC_HDL_RATIO
+Cholesterol HDL Ratio,TC_HDL_RATIO
+Total Cholesterol / HDL Ratio,TC_HDL_RATIO
+LDL HDL Ratio,LDL_HDL_RATIO
+LDL / HDL Ratio,LDL_HDL_RATIO
+TSH,TSH
+Thyroid Stimulating Hormone,TSH
+Serum TSH,TSH
+Thyrotropin,TSH
+TSH Ultrasensitive,TSH
+T3,T3
+Total T3,T3
+Triiodothyronine,T3
+Serum T3,T3
+T4,T4
+Total T4,T4
+Thyroxine,T4
+Serum T4,T4
+Free T3,FREE_T3
+FT3,FREE_T3
+Free Triiodothyronine,FREE_T3
+Free T4,FREE_T4
+FT4,FREE_T4
+Free Thyroxine,FREE_T4
+Total Bilirubin,TOTAL_BILIRUBIN
+Bilirubin Total,TOTAL_BILIRUBIN
+Serum Bilirubin Total,TOTAL_BILIRUBIN
+Direct Bilirubin,DIRECT_BILIRUBIN
+Bilirubin Direct,DIRECT_BILIRUBIN
+Conjugated Bilirubin,DIRECT_BILIRUBIN
+Indirect Bilirubin,INDIRECT_BILIRUBIN
+Bilirubin Indirect,INDIRECT_BILIRUBIN
+Unconjugated Bilirubin,INDIRECT_BILIRUBIN
+SGOT,AST
+AST,AST
+SGOT (AST),AST
+Aspartate Aminotransferase,AST
+Aspartate Transaminase,AST
+SGPT,ALT
+ALT,ALT
+SGPT (ALT),ALT
+Alanine Aminotransferase,ALT
+Alanine Transaminase,ALT
+Alkaline Phosphatase,ALP
+ALP,ALP
+Serum Alkaline Phosphatase,ALP
+Alk Phosphatase,ALP
+GGT,GGT
+Gamma Glutamyl Transferase,GGT
+GGTP,GGT
+Total Protein,TOTAL_PROTEIN
+Serum Total Protein,TOTAL_PROTEIN
+Total Proteins,TOTAL_PROTEIN
+Albumin,ALBUMIN
+Serum Albumin,ALBUMIN
+Globulin,GLOBULIN
+Serum Globulin,GLOBULIN
+A/G Ratio,AG_RATIO
+Albumin Globulin Ratio,AG_RATIO
+A G Ratio,AG_RATIO
+Creatinine,CREATININE
+Serum Creatinine,CREATININE
+Creatinine Serum,CREATININE
+Blood Creatinine,CREATININE
+Creatininee,CREATININE
+Urea,UREA
+Blood Urea,UREA
+Serum Urea,UREA
+BUN,BUN
+Blood Urea Nitrogen,BUN
+Urea Nitrogen,BUN
+Uric Acid,URIC_ACID
+Serum Uric Acid,URIC_ACID
+eGFR,EGFR
+Estimated GFR,EGFR
+Estimated Glomerular Filtration Rate,EGFR
+Urine Color,URINE_COLOR
+Urine Colour,URINE_COLOR
+Colour,URINE_COLOR
+Color,URINE_COLOR
+Urine Appearance,URINE_APPEARANCE
+Appearance,URINE_APPEARANCE
+Transparency,URINE_APPEARANCE
+Turbidity,URINE_APPEARANCE
+Urine pH,URINE_PH
+pH,URINE_PH
+Reaction,URINE_PH
+Specific Gravity,URINE_SPECIFIC_GRAVITY
+Urine Specific Gravity,URINE_SPECIFIC_GRAVITY
+Sp Gravity,URINE_SPECIFIC_GRAVITY
+Urine Protein,URINE_PROTEIN
+Urine Albumin,URINE_PROTEIN
+Protein,URINE_PROTEIN
+Urine Sugar,URINE_GLUCOSE
+Urine Glucose,URINE_GLUCOSE
+Glucose Urine,URINE_GLUCOSE
+Sugar,URINE_GLUCOSE
+Urine Ketones,URINE_KETONES
+Ketone Bodies,URINE_KETONES
+Ketones,URINE_KETONES
+Urine Bilirubin,URINE_BILIRUBIN
+Bile Pigments,URINE_BILIRUBIN
+Urobilinogen,URINE_UROBILINOGEN
+Urine Urobilinogen,URINE_UROBILINOGEN
+Urine Blood,URINE_BLOOD
+Occult Blood,URINE_BLOOD
+Blood Urine,URINE_BLOOD
+Nitrite,URINE_NITRITE
+Urine Nitrite,URINE_NITRITE
+Nitrites,URINE_NITRITE
+Leukocyte Esterase,URINE_LEUKOCYTES
+Leucocyte Esterase,URINE_LEUKOCYTES
+Urine Leukocytes,URINE_LEUKOCYTES
+Pus Cells,URINE_PUS_CELLS
+Urine Pus Cells,URINE_PUS_CELLS
+WBC / hpf,URINE_PUS_CELLS
+Epithelial Cells,URINE_EPITHELIAL_CELLS
+Urine Epithelial Cells,URINE_EPITHELIAL_CELLS
+Urine RBC,URINE_RBC
+Red Blood Cells Urine,URINE_RBC
+RBC / hpf,URINE_RBC
+Fasting Blood Sugar,FASTING_GLUCOSE
+FBS,FASTING_GLUCOSE
+Fasting Glucose,FASTING_GLUCOSE
+Fasting Plasma Glucose,FASTING_GLUCOSE
+Blood Glucose Fasting,FASTING_GLUCOSE
+Post Prandial Blood Sugar,PP_GLUCOSE
+PPBS,PP_GLUCOSE
+Postprandial Glucose,PP_GLUCOSE
+PP Blood Sugar,PP_GLUCOSE
+Random Blood Sugar,RANDOM_GLUCOSE
+RBS,RANDOM_GLUCOSE
+Random Glucose,RANDOM_GLUCOSE
+Random Plasma Glucose,RANDOM_GLUCOSE
+Blood Sugar Random,RANDOM_GLUCOSE
+HbA1c,HBA1C
+Glycated Hemoglobin,HBA1C
+Glycosylated Hemoglobin,HBA1C
+Hemoglobin A1c,HBA1C
+A1C,HBA1C
+Estimated Average Glucose,ESTIMATED_AVG_GLUCOSE
+eAG,ESTIMATED_AVG_GLUCOSE
+Mean Blood Glucose,ESTIMATED_AVG_GLUCOSE
+Vitamin D,VITAMIN_D
+25 OH Vitamin D,VITAMIN_D
+25-OH Vitamin D,VITAMIN_D
+25 Hydroxy Vitamin D,VITAMIN_D
+Vitamin D Total,VITAMIN_D
+Vit D,VITAMIN_D
+Vitamin B12,VITAMIN_B12
+Vit B12,VITAMIN_B12
+Cyanocobalamin,VITAMIN_B12
+Cobalamin,VITAMIN_B12
+Serum Vitamin B12,VITAMIN_B12
+Sodium,SODIUM
+Serum Sodium,SODIUM
+Na,SODIUM
+Potassium,POTASSIUM
+Serum Potassium,POTASSIUM
+K,POTASSIUM
+Chloride,CHLORIDE
+Serum Chloride,CHLORIDE
+Cl,CHLORIDE
+Calcium,CALCIUM
+Serum Calcium,CALCIUM
+Total Calcium,CALCIUM
+Bicarbonate,BICARBONATE
+Serum Bicarbonate,BICARBONATE
+HCO3,BICARBONATE
+Magnesium,MAGNESIUM
+Serum Magnesium,MAGNESIUM
+Patient Name,NON_TEST
+Patient ID,NON_TEST
+Age Gender,NON_TEST
+Referred By,NON_TEST
+Collection Date,NON_TEST
+Report Date,NON_TEST
+Sample Type,NON_TEST
+Specimen Serum,NON_TEST
+Test Description Result Ref Range Unit,NON_TEST
+Parameter Result Biological Reference Interval Units,NON_TEST
+Complete Blood Count,NON_TEST
+Haematology,NON_TEST
+Biochemistry,NON_TEST
+Clinical Pathology,NON_TEST
+Endocrinology,NON_TEST
+Lipid Profile,NON_TEST
+Liver Function Test,NON_TEST
+Kidney Function Test,NON_TEST
+Renal Function Test,NON_TEST
+Thyroid Function Test,NON_TEST
+Urine Routine Examination,NON_TEST
+Physical Examination,NON_TEST
+Chemical Examination,NON_TEST
+Microscopic Examination,NON_TEST
+Interpretation,NON_TEST
+Method Photometry,NON_TEST
+Method CLIA,NON_TEST
+End of Report,NON_TEST
+Laboratory Report,NON_TEST
+Phone No,NON_TEST
+Email,NON_TEST
+Lymphocytes %,LYMPHOCYTES
+Lymphocytes Count %,LYMPHOCYTES
+Eosinophils %,EOSINOPHILS
+Eosinophils Count %,EOSINOPHILS
+Monocytes %,MONOCYTES
+Monocytes Count %,MONOCYTES
+Basophils %,BASOPHILS
+Basophils Count %,BASOPHILS
+Absolute Neutrophil,ABS_NEUTROPHILS
+Absolute Lymphocyte,ABS_LYMPHOCYTES
+Absolute Eosinophil,ABS_EOSINOPHILS
+Absolute Monocyte,ABS_MONOCYTES
+MCV (Mean Corpuscular Volume),MCV
+Mean Corpuscular Vol,MCV
+PCT (Plateletcrit),PCT
+Plateletcrit %,PCT
+Plateletocrit,PCT
+MPV (Mean Platelet Volume),MPV
+Mean Platelet Vol,MPV
+Mean Platelet Volume fL,MPV
+PDW (Platelet Distribution Width),PDW
+Platelet Dist Width,PDW
+Platelet Distribution Width fL,PDW
+ESR (Westergren),ESR
+Erythrocyte Sed Rate,ESR
+Sedimentation Rate,ESR
+VLDL,VLDL_CHOLESTEROL
+VLDL-C,VLDL_CHOLESTEROL
+Non-HDL,NON_HDL_CHOLESTEROL
+Non HDL Chol,NON_HDL_CHOLESTEROL
+Non-HDL-C,NON_HDL_CHOLESTEROL
+TC/HDL Ratio,TC_HDL_RATIO
+Cholesterol / HDL Ratio,TC_HDL_RATIO
+LDL/HDL Ratio,LDL_HDL_RATIO
+LDL to HDL Ratio,LDL_HDL_RATIO
+LDL Cholesterol / HDL Ratio,LDL_HDL_RATIO
+FT3 (Free T3),FREE_T3
+Free Triiodothyronine (FT3),FREE_T3
+FT4 (Free T4),FREE_T4
+Free Thyroxine (FT4),FREE_T4
+Total Bilirubin Serum,TOTAL_BILIRUBIN
+Bilirubin (Total),TOTAL_BILIRUBIN
+Direct Bilirubin Serum,DIRECT_BILIRUBIN
+Bilirubin (Direct),DIRECT_BILIRUBIN
+Indirect Bilirubin Serum,INDIRECT_BILIRUBIN
+Bilirubin (Indirect),INDIRECT_BILIRUBIN
+GGT (Gamma GT),GGT
+Gamma GT,GGT
+Total Protein Serum,TOTAL_PROTEIN
+Serum Protein Total,TOTAL_PROTEIN
+Albumin Serum,ALBUMIN
+Albumin (Serum),ALBUMIN
+Albumin g/dL,ALBUMIN
+Globulin Serum,GLOBULIN
+Globulin (Serum),GLOBULIN
+Globulin g/dL,GLOBULIN
+A : G Ratio,AG_RATIO
+Albumin / Globulin Ratio,AG_RATIO
+Urea Serum,UREA
+Urea Blood,UREA
+BUN (Blood Urea Nitrogen),BUN
+Serum BUN,BUN
+Uric Acid Serum,URIC_ACID
+Uric Acid (Serum),URIC_ACID
+Serum Uric Acid mg/dL,URIC_ACID
+eGFR (CKD-EPI),EGFR
+Glomerular Filtration Rate,EGFR
+pH (Urine),URINE_PH
+Urine Reaction pH,URINE_PH
+Urine Sp Gravity,URINE_SPECIFIC_GRAVITY
+Specific Gravity Urine,URINE_SPECIFIC_GRAVITY
+Protein (Urine),URINE_PROTEIN
+Albumin Urine,URINE_PROTEIN
+Ketones (Urine),URINE_KETONES
+Acetone Urine,URINE_KETONES
+Bilirubin Urine,URINE_BILIRUBIN
+Bile Pigment Urine,URINE_BILIRUBIN
+Urine Bile Pigments,URINE_BILIRUBIN
+Urine Urobilinogen Test,URINE_UROBILINOGEN
+Urobilinogen (Urine),URINE_UROBILINOGEN
+Blood (Urine),URINE_BLOOD
+Heme Urine,URINE_BLOOD
+Nitrites (Urine),URINE_NITRITE
+Leucocyte Esterase Urine,URINE_LEUKOCYTES
+Leukocytes Urine,URINE_LEUKOCYTES
+Pus Cells / hpf,URINE_PUS_CELLS
+Urine Pus Cell,URINE_PUS_CELLS
+Epithelial Cells / hpf,URINE_EPITHELIAL_CELLS
+Urine Epithelial Cell,URINE_EPITHELIAL_CELLS
+Squamous Epithelial Cells,URINE_EPITHELIAL_CELLS
+RBC Urine,URINE_RBC
+Urine Red Blood Cells,URINE_RBC
+eAG (Estimated Average Glucose),ESTIMATED_AVG_GLUCOSE
+Estimated Avg Glucose,ESTIMATED_AVG_GLUCOSE
+Sodium (Na),SODIUM
+Serum Na+,SODIUM
+Potassium (K),POTASSIUM
+Serum K+,POTASSIUM
+Chloride (Cl),CHLORIDE
+Serum Cl-,CHLORIDE
+Calcium (Total),CALCIUM
+Calcium Serum,CALCIUM
+Bicarbonate (HCO3),BICARBONATE
+Serum HCO3,BICARBONATE
+Magnesium (Mg),MAGNESIUM
+Serum Magnesium Mg,MAGNESIUM
+Magnesium Serum,MAGNESIUM

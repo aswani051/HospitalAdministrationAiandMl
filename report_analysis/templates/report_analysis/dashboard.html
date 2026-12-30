@@ -1,0 +1,619 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Report Analysis | Aswani Hospital</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <style>
+        :root {
+            --aswani-blue: #1d4ed8;
+            --aswani-blue-light: #2563eb;
+            --aswani-bg: #f4f7fc;
+            --aswani-navy: #0f172a;
+            --aswani-border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--aswani-bg);
+            color: var(--aswani-navy);
+        }
+
+        .top-navbar {
+            background: #ffffff;
+            border-bottom: 1px solid var(--aswani-border);
+            padding: 14px 0;
+        }
+
+        .brand-logo {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--aswani-blue-light);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-logo span {
+            color: var(--aswani-navy);
+        }
+
+        .brand-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #eff6ff;
+            color: var(--aswani-blue-light);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: #ffffff;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 12px 30px rgba(37, 99, 235, 0.16);
+        }
+
+        .hero-stat-box {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 14px;
+            padding: 14px 18px;
+            text-align: center;
+            min-width: 110px;
+        }
+
+        .hero-stat-box .stat-val {
+            font-size: 1.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .hero-stat-box .stat-lbl {
+            font-size: 0.75rem;
+            color: #dbeafe;
+        }
+
+        .card-clean {
+            background: #ffffff;
+            border: 1px solid var(--aswani-border);
+            border-radius: 18px;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+        }
+
+        .upload-dropzone {
+            border: 2px dashed #93c5fd;
+            background: #f8fbff;
+            border-radius: 16px;
+            padding: 28px;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        .upload-dropzone.dragover {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .category-pill-card {
+            background: #ffffff;
+            border: 1px solid var(--aswani-border);
+            border-radius: 14px;
+            padding: 16px;
+            height: 100%;
+            transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .category-pill-card:hover {
+            transform: translateY(-2px);
+            border-color: #93c5fd;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.08);
+        }
+
+        .category-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #eff6ff;
+            color: #2563eb;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+
+        .status-badge {
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 5px 11px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .status-completed {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-review {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-failed {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-pending {
+            background: #e0f2fe;
+            color: #075985;
+        }
+
+        .table thead th {
+            background: #f1f5f9;
+            color: #1e3a8a;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            border-bottom: 1px solid #cbd5e1;
+            white-space: nowrap;
+        }
+
+        .disclaimer-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-left: 4px solid #2563eb;
+            border-radius: 12px;
+            padding: 16px 20px;
+            color: #1e3a8a;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="top-navbar sticky-top">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <a href="{% url 'home' %}" class="brand-logo">
+            <span class="brand-badge"><i class="fa-solid fa-hospital"></i></span>
+            <span>Aswani<span> Hospital</span></span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+            <span class="text-muted small me-2 d-none d-md-inline">
+                <i class="fa-solid fa-user-circle text-primary me-1"></i> {{ request.user.username }}
+            </span>
+            <a href="{% url 'patient_dashboard' %}" class="btn btn-outline-primary btn-sm rounded-3 fw-semibold">
+                <i class="fa-solid fa-arrow-left me-1"></i> Patient Dashboard
+            </a>
+            <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-sm rounded-3 fw-semibold">
+                <i class="fa-solid fa-right-from-bracket me-1"></i> Logout
+            </a>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4 py-md-5">
+
+    <!-- Hero Banner -->
+    <section class="hero-banner mb-4">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="badge bg-white text-primary fw-semibold mb-2 px-3 py-2 rounded-pill">
+                    <i class="fa-solid fa-microscope me-1"></i> Intelligent Report Analysis Module
+                </span>
+                <h1 class="h2 fw-bold mb-2">Medical Report Analysis Dashboard</h1>
+                <p class="mb-0 text-white-50" style="color: #dbeafe !important;">
+                    Upload your laboratory reports in PDF or image format. Our local OCR and Machine Learning
+                    system extracts test values, units, and printed reference ranges for clear, structured review.
+                </p>
+            </div>
+            <div class="col-lg-5 d-flex justify-content-lg-end gap-2 flex-wrap">
+                <div class="hero-stat-box">
+                    <div class="stat-val">{{ total_reports }}</div>
+                    <div class="stat-lbl">Total Reports</div>
+                </div>
+                <div class="hero-stat-box">
+                    <div class="stat-val">{{ completed_reports }}</div>
+                    <div class="stat-lbl">Verified</div>
+                </div>
+                <div class="hero-stat-box">
+                    <div class="stat-val">{{ review_reports }}</div>
+                    <div class="stat-lbl">Needs Review</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Django Feedback Messages -->
+    {% if messages %}
+        <div class="mb-4">
+            {% for message in messages %}
+                <div class="alert alert-{% if message.tags == 'error' %}danger{% elif message.tags == 'warning' %}warning{% else %}success{% endif %} alert-dismissible fade show rounded-4 shadow-sm" role="alert">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <div>
+                            <i class="fa-solid {% if message.tags == 'error' %}fa-circle-exclamation{% elif message.tags == 'warning' %}fa-triangle-exclamation{% else %}fa-circle-check{% endif %} me-2"></i>
+                            {{ message }}
+                        </div>
+                        {% if latest_report and forloop.first %}
+                            <a href="{% url 'report_analysis:detail' latest_report.id %}" class="btn btn-sm btn-primary fw-semibold rounded-3">
+                                <i class="fa-solid fa-eye me-1"></i> View Analysis Results
+                            </a>
+                        {% endif %}
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Upload Report Card -->
+    <section class="card-clean p-4 mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+            <div>
+                <h2 class="h5 fw-bold mb-1">
+                    <i class="fa-solid fa-file-arrow-up text-primary me-2"></i>Upload Medical Report
+                </h2>
+                <p class="text-muted small mb-0">
+                    The system automatically detects tests from the report text even if your lab combines multiple panels.
+                </p>
+            </div>
+            <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill">
+                Supported: PDF, JPG, JPEG, PNG (Max 10 MB)
+            </span>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data" id="report-upload-form" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger rounded-3">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="upload-dropzone" id="upload-dropzone">
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-5">
+                        <label for="{{ form.report_type.id_for_label }}" class="form-label fw-semibold">
+                            {{ form.report_type.label }}
+                        </label>
+                        {{ form.report_type }}
+                        {% if form.report_type.errors %}
+                            <div class="text-danger small mt-1">{{ form.report_type.errors|striptags }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-5">
+                        <label for="{{ form.report_file.id_for_label }}" class="form-label fw-semibold">
+                            {{ form.report_file.label }}
+                        </label>
+                        {{ form.report_file }}
+                        {% if form.report_file.errors %}
+                            <div class="text-danger small mt-1">{{ form.report_file.errors|striptags }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-md-2 d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg fw-semibold rounded-3" id="upload-submit-btn">
+                            <span id="upload-btn-text"><i class="fa-solid fa-magnifying-glass-chart me-1"></i> Analyze</span>
+                            <span id="upload-btn-spinner" class="d-none">
+                                <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Analyzing...
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-3 d-flex flex-wrap gap-3 text-muted small" id="file-helper-info">
+                    <span><i class="fa-solid fa-file-pdf text-danger me-1"></i> Digital & Scanned PDFs (PyMuPDF + OCR)</span>
+                    <span><i class="fa-solid fa-image text-primary me-1"></i> Clear Lab Photos (PNG, JPG, JPEG)</span>
+                    <span><i class="fa-solid fa-shield-halved text-success me-1"></i> Local Processing Only</span>
+                </div>
+                <div id="client-file-error" class="text-danger small fw-semibold mt-2 d-none"></div>
+            </div>
+        </form>
+    </section>
+
+    <!-- Uploaded Report History -->
+    <section class="card-clean p-4 mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+            <div>
+                <h2 class="h5 fw-bold mb-1">
+                    <i class="fa-solid fa-clock-rotate-left text-primary me-2"></i>Uploaded Report History
+                </h2>
+                <p class="text-muted small mb-0">
+                    Click <strong>View Analysis</strong> to inspect extracted parameters, reference ranges, and status indicators.
+                </p>
+            </div>
+        </div>
+
+        {% if reports %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Report File</th>
+                            <th>Report Category</th>
+                            <th>Upload Date</th>
+                            <th>Summary</th>
+                            <th>Analysis Status</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for report in reports %}
+                            <tr>
+                                <td>
+                                    <div class="fw-semibold text-dark">{{ report.display_filename }}</div>
+                                    <small class="text-muted">
+                                        {% if report.extraction_method %}{{ report.extraction_method }}{% else %}Uploaded{% endif %}
+                                    </small>
+                                </td>
+                                <td>
+                                    <div class="fw-medium">{{ report.detected_category|default:report.report_type }}</div>
+                                    {% if report.detected_category and report.detected_category != report.report_type %}
+                                        <small class="text-muted">Selected: {{ report.report_type }}</small>
+                                    {% endif %}
+                                </td>
+                                <td class="text-nowrap">
+                                    {{ report.uploaded_at|date:"d M Y" }}<br>
+                                    <small class="text-muted">{{ report.uploaded_at|date:"h:i A" }}</small>
+                                </td>
+                                <td>
+                                    {% if report.display_summary.total_tests > 0 %}
+                                        <span class="badge bg-light text-dark border">{{ report.display_summary.total_tests }} tests</span>
+                                        {% if report.display_summary.abnormal_count > 0 %}
+                                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle">
+                                                {{ report.display_summary.abnormal_count }} out of range
+                                            </span>
+                                        {% endif %}
+                                        {% if report.display_summary.review_count > 0 %}
+                                            <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle">
+                                                {{ report.display_summary.review_count }} review
+                                            </span>
+                                        {% endif %}
+                                    {% else %}
+                                        <span class="text-muted small">No tests parsed</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if report.analysis_status == 'Completed' %}
+                                        <span class="status-badge status-completed"><i class="fa-solid fa-circle-check"></i> Completed</span>
+                                    {% elif report.analysis_status == 'Needs Review' %}
+                                        <span class="status-badge status-review"><i class="fa-solid fa-triangle-exclamation"></i> Needs Review</span>
+                                    {% elif report.analysis_status == 'Failed' %}
+                                        <span class="status-badge status-failed"><i class="fa-solid fa-circle-xmark"></i> Failed</span>
+                                    {% else %}
+                                        <span class="status-badge status-pending"><i class="fa-solid fa-spinner"></i> {{ report.analysis_status }}</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    <a href="{% url 'report_analysis:detail' report.id %}" class="btn btn-primary btn-sm rounded-3 fw-semibold me-1">
+                                        <i class="fa-solid fa-chart-simple me-1"></i> View Analysis
+                                    </a>
+                                    <button type="button"
+                                            class="btn btn-outline-danger btn-sm rounded-3 delete-report-btn"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#deleteReportModal"
+                                            data-delete-url="{% url 'report_analysis:delete' report.id %}"
+                                            data-report-name="{{ report.display_filename }}">
+                                        <i class="fa-solid fa-trash"></i> Delete
+                                    </button>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-5 text-muted">
+                <i class="fa-solid fa-folder-open fa-2x mb-2 text-primary opacity-50"></i>
+                <h3 class="h6 fw-bold text-dark">No Medical Reports Uploaded Yet</h3>
+                <p class="small mb-0">Upload a lab report above to generate your first structured analysis.</p>
+            </div>
+        {% endif %}
+    </section>
+
+    <!-- Supported Report Categories -->
+    <section class="mb-4">
+        <h2 class="h5 fw-bold mb-3">
+            <i class="fa-solid fa-list-check text-primary me-2"></i>Supported Medical Report Categories
+        </h2>
+        <div class="row g-3">
+            <div class="col-sm-6 col-lg-3">
+                <div class="category-pill-card">
+                    <div class="category-icon"><i class="fa-solid fa-droplet"></i></div>
+                    <h3 class="h6 fw-bold mb-1">Complete Blood Count (CBC)</h3>
+                    <p class="text-muted small mb-0">Hemoglobin, WBC, RBC, Platelets, Differential & RBC Indices.</p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="category-pill-card">
+                    <div class="category-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                    <h3 class="h6 fw-bold mb-1">Lipid Profile</h3>
+                    <p class="text-muted small mb-0">Total Cholesterol, HDL, LDL, VLDL, Triglycerides & Ratios.</p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="category-pill-card">
+                    <div class="category-icon"><i class="fa-solid fa-notes-medical"></i></div>
+                    <h3 class="h6 fw-bold mb-1">Thyroid Function (T3, T4, TSH)</h3>
+                    <p class="text-muted small mb-0">TSH, Total T3, Total T4, Free T3 (FT3) & Free T4 (FT4).</p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="category-pill-card">
+                    <div class="category-icon"><i class="fa-solid fa-flask-vial"></i></div>
+                    <h3 class="h6 fw-bold mb-1">Liver Function Test (LFT)</h3>
+                    <p class="text-muted small mb-0">Bilirubin, SGOT (AST), SGPT (ALT), ALP, GGT & Proteins.</p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="category-pill-card">
+                    <div class="category-icon"><i class="fa-solid fa-kidneys fa-solid fa-vials"></i></div>
+                    <h3 class="h6 fw-bold mb-1">Kidney Function (KFT/RFT)</h3>
+                    <p class="text-muted small mb-0">Serum Creatinine, Blood Urea, BUN, Uric Acid & eGFR.</p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="category-pill-card">
+                    <div class="category-icon"><i class="fa-solid fa-vial"></i></div>
+                    <h3 class="h6 fw-bold mb-1">Urine Routine Examination</h3>
+                    <p class="text-muted small mb-0">Color, pH, Specific Gravity, Protein, Sugar, Ketones & Pus Cells.</p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="category-pill-card">
+                    <div class="category-icon"><i class="fa-solid fa-cubes-stacked"></i></div>
+                    <h3 class="h6 fw-bold mb-1">Blood Sugar (FBS, RBS, HbA1c)</h3>
+                    <p class="text-muted small mb-0">Fasting, Post-Prandial, Random Blood Sugar, HbA1c & eAG.</p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+                <div class="category-pill-card">
+                    <div class="category-icon"><i class="fa-solid fa-sun"></i></div>
+                    <h3 class="h6 fw-bold mb-1">Vitamins & Electrolytes</h3>
+                    <p class="text-muted small mb-0">Vitamin D, Vitamin B12, Sodium, Potassium, Chloride, Calcium & Other Lab Reports.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Medical Disclaimer -->
+    <div class="disclaimer-box">
+        <strong><i class="fa-solid fa-circle-info me-1"></i> Important Medical Information:</strong>
+        This system provides informational report organization only and does not diagnose medical conditions.
+        Reference ranges vary by laboratory, age, and sex. Always consult a qualified healthcare professional at
+        Aswani Hospital to interpret your results.
+    </div>
+
+</main>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteReportModal" tabindex="-1" aria-labelledby="deleteReportModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold text-danger" id="deleteReportModalLabel">
+                    <i class="fa-solid fa-triangle-exclamation me-2"></i>Delete Medical Report
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-0">Are you sure you want to permanently delete <strong id="modal-report-name">this report</strong> and its extracted analysis results?</p>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-light rounded-3" data-bs-dismiss="modal">Cancel</button>
+                <form method="POST" id="delete-report-form">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger rounded-3 fw-semibold">
+                        <i class="fa-solid fa-trash me-1"></i> Delete Report
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="text-center text-muted small py-4 border-top bg-white mt-4">
+    © 2026 Aswani Hospital | Intelligent Medical Report Analysis System
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    (function () {
+        const form = document.getElementById('report-upload-form');
+        const fileInput = document.getElementById('id_report_file');
+        const dropzone = document.getElementById('upload-dropzone');
+        const errorEl = document.getElementById('client-file-error');
+        const submitBtn = document.getElementById('upload-submit-btn');
+        const btnText = document.getElementById('upload-btn-text');
+        const btnSpinner = document.getElementById('upload-btn-spinner');
+
+        const allowedExt = ['.pdf', '.png', '.jpg', '.jpeg'];
+        const maxBytes = 10 * 1024 * 1024;
+
+        function validateSelectedFile(file) {
+            if (!file) return 'Please select a PDF, JPG, JPEG, or PNG report file.';
+            const name = file.name.toLowerCase();
+            const validExt = allowedExt.some(ext => name.endsWith(ext));
+            if (!validExt) return 'Unsupported file format. Only PDF, JPG, JPEG, and PNG files are allowed.';
+            if (file.size === 0) return 'The selected file is empty.';
+            if (file.size > maxBytes) return 'File size exceeds the 10 MB limit.';
+            return '';
+        }
+
+        if (fileInput) {
+            fileInput.addEventListener('change', function () {
+                const file = fileInput.files[0];
+                const msg = file ? validateSelectedFile(file) : '';
+                if (msg) {
+                    errorEl.textContent = msg;
+                    errorEl.classList.remove('d-none');
+                } else {
+                    errorEl.classList.add('d-none');
+                    errorEl.textContent = '';
+                }
+            });
+        }
+
+        if (dropzone && fileInput) {
+            ['dragenter', 'dragover'].forEach(evt => {
+                dropzone.addEventListener(evt, function (e) {
+                    e.preventDefault();
+                    dropzone.classList.add('dragover');
+                });
+            });
+            ['dragleave', 'drop'].forEach(evt => {
+                dropzone.addEventListener(evt, function (e) {
+                    e.preventDefault();
+                    dropzone.classList.remove('dragover');
+                });
+            });
+            dropzone.addEventListener('drop', function (e) {
+                if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                    fileInput.files = e.dataTransfer.files;
+                    fileInput.dispatchEvent(new Event('change'));
+                }
+            });
+        }
+
+        if (form) {
+            form.addEventListener('submit', function (e) {
+                const file = fileInput ? fileInput.files[0] : null;
+                const msg = validateSelectedFile(file);
+                if (msg) {
+                    e.preventDefault();
+                    errorEl.textContent = msg;
+                    errorEl.classList.remove('d-none');
+                    return;
+                }
+                submitBtn.disabled = true;
+                btnText.classList.add('d-none');
+                btnSpinner.classList.remove('d-none');
+            });
+        }
+
+        document.querySelectorAll('.delete-report-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                document.getElementById('delete-report-form').action = this.dataset.deleteUrl;
+                document.getElementById('modal-report-name').textContent = this.dataset.reportName;
+            });
+        });
+    })();
+</script>
+</body>
+</html>

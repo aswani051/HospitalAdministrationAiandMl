@@ -25,7 +25,13 @@ urlpatterns = [
     path('', include('home.urls')),
     path('prescription/', include('prescription.urls')),
     path('chatbot/', include('chatbot.urls')),
+    path('report-analysis/', include('report_analysis.urls')),
 ]+ static(
     settings.MEDIA_URL,
     document_root=settings.MEDIA_ROOT
 )
+if settings.DEBUG:
+    urlpatterns += static(
+        settings.MEDIA_URL,
+        document_root=settings.MEDIA_ROOT
+    )
